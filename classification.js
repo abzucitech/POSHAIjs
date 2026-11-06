@@ -169,16 +169,16 @@ Now classify the next complaint with the same output format.
 `;
 
 /**
- * Classify a POSH complaint using Groq API
+ * Classify a POSH complaint using DeepSeek API
  * @param {string} complaint - The complaint text to classify
- * @param {string} apiKey - Your Groq API key
+ * @param {string} apiKey - Your DeepSeek API key
  * @returns {Promise<Object>} Classification result with categories
  */
 async function classifyPOSHComplaint(complaint, apiKey) {
-  const url = 'https://api.groq.com/openai/v1/chat/completions';
-  
+  const url = 'https://api.deepseek.com/chat/completions';
+
   const requestBody = {
-    model: 'llama-3.3-70b-versatile',
+    model: 'deepseek-flash',
     messages: [
       {
         role: 'system',
@@ -227,7 +227,7 @@ async function classifyPOSHComplaint(complaint, apiKey) {
 
 // Example usage
 async function example() {
-  const API_KEY = 'YOUR_GROQ_API_KEY'; // Replace with your actual API key
+  const API_KEY = 'YOUR_DEEPSEEK_API_KEY'; // Replace with your actual API key
   
   const complaint = `
 My supervisor keeps making jokes about my body, 

@@ -109,12 +109,12 @@
         <h1>POSH Complaint Classifier</h1>
         
         <div class="note">
-            <strong>⚠️ First Time Setup:</strong> Enter your Groq API key below. You can get one free from <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>
+            <strong>⚠️ First Time Setup:</strong> Enter your DeepSeek API key below. You can get one from <a href="https://platform.deepseek.com/api_keys" target="_blank">platform.deepseek.com/api_keys</a>
         </div>
 
         <div class="input-group">
-            <label for="apiKey">Groq API Key:</label>
-            <input type="text" id="apiKey" placeholder="Enter your Groq API key (starts with gsk_...)">
+            <label for="apiKey">DeepSeek API Key:</label>
+            <input type="text" id="apiKey" placeholder="Enter your DeepSeek API key (starts with sk-...)">
         </div>
 
         <div class="input-group">
@@ -290,7 +290,7 @@ Now classify the next complaint with the same output format.
             
             // Validate inputs
             if (!apiKey) {
-                showError('Please enter your Groq API key');
+                showError('Please enter your DeepSeek API key');
                 return;
             }
             
@@ -304,15 +304,15 @@ Now classify the next complaint with the same output format.
             document.getElementById('classifyBtn').disabled = true;
             
             try {
-                // Call Groq API
-                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                // Call DeepSeek API
+                const response = await fetch('https://api.deepseek.com/chat/completions', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${apiKey}`
                     },
                     body: JSON.stringify({
-                        model: 'llama-3.3-70b-versatile',
+                        model: 'deepseek-flash',
                         messages: [
                             {
                                 role: 'system',
